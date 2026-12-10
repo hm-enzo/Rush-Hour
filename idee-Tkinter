@@ -1,0 +1,111 @@
+# Comment j'ai construit l'interface avec tkinter
+
+Je suis parti de votre fichier `tkinter` (la fenêtre, le Label, le Canvas et les lignes blanches), puis j'ai ajouté les éléments un par un.
+
+## Étape 1 : la fenêtre
+
+```python
+import tkinter as tk
+fenetre = tk.Tk()
+fenetre.title("Rush Hour")
+fenetre.mainloop()
+```
+
+`Tk()` crée la fenêtre. `mainloop()` la garde ouverte et attend les actions du joueur. Tout le reste se place entre les deux.
+
+## Étape 2 : les widgets (boutons, texte, zone de dessin)
+
+Un widget est un élément de la fenêtre. On le crée, puis on le place avec `pack()` (ou `grid()` comme dans votre fichier).
+
+```python
+tk.Button(fenetre, text="Recommencer", command=ma_fonction).pack()
+label_score = tk.Label(fenetre, text="Score : 0")
+label_score.pack()
+canvas = tk.Canvas(fenetre, width=580, height=580, bg="#212121")
+canvas.pack()
+```
+
+- `Button` : le paramètre `command=` indique quelle fonction lancer au clic.
+- `Label` : du texte. On le change ensuite avec `label_score.config(text="...")`.
+- `Canvas` : la zone où l'on dessine le plateau.
+
+J'ai utilisé `pack()` au lieu de `grid()` parce qu'il empile simplement les éléments de haut en bas : boutons, score, plateau, message.
+
+## Étape 3 : dessiner sur le Canvas
+
+Le Canvas fonctionne avec des coordonnées en pixels. Le point (0, 0) est en haut à gauche, x va vers la droite et y vers le bas.
+
+```python
+canvas.create_line(x1, y1, x2, y2, fill="white", width=2)        # une ligne
+canvas.create_rectangle(x1, y1, x2, y2, fill="red", outline="black")  # un rectangle
+canvas.create_text(x, y, text="R", font=("Arial", 18, "bold"))   # du texte
+```
+
+Pour le plateau, j'ai fait comme vous : une boucle qui trace les lignes de la grille.
+
+```python
+for i in range(7):
+    p = MARGE + i * TAILLE_CASE
+    canvas.create_line(p, MARGE, p, fin, fill="white")   # ligne verticale
+    canvas.create_line(MARGE, p, fin, p, fill="white")   # ligne horizontale
+```
+
+Pour une voiture, il faut convertir sa position (ligne, colonne) en pixels :
+
+```python
+x1 = MARGE + colonne * TAILLE_CASE
+y1 = MARGE + ligne * TAILLE_CASE
+```
+
+Puis on dessine un rectangle de `taille` cases de long. Comme j'ai utilisé des constantes (`TAILLE_CASE = 90`), il suffit de changer un seul nombre pour agrandir ou réduire tout le plateau.
+
+## Étape 4 : redessiner à chaque coup
+
+Le Canvas ne se met pas à jour tout seul quand une voiture bouge. J'ai donc écrit une fonction qui efface tout et redessine :
+
+```python
+def dessiner(self):
+    self.canvas.delete("all")   # efface tout
+    # ... redessine le fond, la grille, les voitures
+```
+
+On l'appelle après chaque déplacement. C'est la méthode la plus simple : on ne cherche pas à déplacer un rectangle existant, on repart de l'état du jeu à chaque fois.
+
+## Étape 5 : réagir au joueur avec `bind`
+
+`bind` relie un événement à une fonction. La fonction reçoit un objet `event` qui contient notamment la position de la souris (`event.x`, `event.y`) ou la touche pressée (`event.keysym`).
+
+```python
+canvas.bind("<ButtonPress-1>", self.clic)       # bouton gauche enfoncé
+canvas.bind("<ButtonRelease-1>", self.relache)  # bouton gauche relâché
+racine.bind("<Key>", self.touche)               # une touche du clavier
+```
+
+Pour savoir sur quelle case le joueur a cliqué, j'ai fait l'opération inverse du dessin :
+
+```python
+colonne = (event.x - MARGE) // TAILLE_CASE
+ligne = (event.y - MARGE) // TAILLE_CASE
+```
+
+Avec `//` (division entière), 135 pixels donnent la case 1 si une case fait 90 pixels.
+
+## Étape 6 : tout ranger dans une classe
+
+Les fonctions `clic`, `relache`, `dessiner`... ont besoin de partager des données : le plateau, les voitures, la voiture sélectionnée. Plutôt que d'utiliser des variables globales, j'ai mis tout cela dans une classe, avec `self.plateau`, `self.voitures` et `self.selection`.
+
+## Étape 7 : brancher votre code
+
+La dernière étape fait le lien entre tkinter et le jeu : au relâchement de la souris, on appelle `voiture.avancer(nb_cases, plateau)`, puis `dessiner()`. tkinter ne connaît pas les règles, il ne fait que dessiner et transmettre les actions.
+
+## Pour reproduire la démarche
+
+1. Créer la fenêtre vide.
+2. Ajouter un Canvas et dessiner la grille.
+3. Dessiner une voiture en dur pour tester la conversion cases → pixels.
+4. Dessiner toutes les voitures à partir de `Niveaux`.
+5. Ajouter `bind` pour détecter les clics.
+6. Relier au déplacement (`avancer`) et redessiner.
+7. Ajouter les boutons, le score et le message de victoire.
+
+Si vous voulez, je peux écrire une version simplifiée de ces étapes, avec seulement la grille et une voiture, pour que vous puissiez l'expliquer plus facilement dans le rapport.
