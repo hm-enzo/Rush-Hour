@@ -19,4 +19,6 @@ Prompts demandés :
     plateau.grille[2][1] = "R"
 
 - En t'inspirant de la documentation de la bibliothèque colorama en python, donne moi des instructions simples pour colorer mes voitures
-     
+
+- Comment faire une interface sur tkinter, fait moi une documentation complète et simple
+- Avec ce fichier zip, fait moi un exemple d'interface tkinter
