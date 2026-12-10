@@ -2,20 +2,20 @@ import tkinter
 
 jeu= tkinter.Tk()
 jeu.title("Rush Hour")
-jeu.geometry("300x300")
+jeu.geometry("500x500")
 score= tkinter.Label(
     jeu,
     text="Score : ",
     font=("Times New Roman",14,"bold"),
     fg="red"
 )
-score.grid(row=2,column=1)
-plateau=tkinter.Canvas(jeu,width=200,height=200,bg="black")
-plateau.grid(row=4,column=4)
+score.grid(row=2,column=1,sticky="nsew",padx=5,pady=5)
+plateau=tkinter.Canvas(jeu,width=240,height=240,bg="black")
+plateau.grid(row=4,column=4) 
 for i in range(0,6):
-    position = i * 50
-    plateau.create_line(position,0,position,300,fill="white",width=3)
-    plateau.create_line(0,position,300,position,fill="white",width=3)
+    position = i * 40
+    plateau.create_line(position,0,position,240,fill="white",width=3)
+    plateau.create_line(0,position,240,position,fill="white",width=3)
 
 
 jeu.mainloop()
