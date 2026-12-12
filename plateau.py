@@ -9,4 +9,9 @@ class Plateau:
 
     def afficher(self):
         for i in range(6):
-            print(self.grille[i][0], self.grille[i][1], self.grille[i][2], self.grille[i][3], self.grille[i][4], self.grille[i][5])
+            ligne = "︱" .join(self.grille[i])
+            print(ligne)
+            if i < 5 :
+                print("—"*(len(ligne)+1))
+
+
