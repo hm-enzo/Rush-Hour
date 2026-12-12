@@ -12,6 +12,6 @@ class Plateau:
             ligne = "︱" .join(self.grille[i])
             print(ligne)
             if i < 5 :
-                print("—"*len(ligne))
+                print("—"*(len(ligne)+1))
 
 
