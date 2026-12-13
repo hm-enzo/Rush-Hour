@@ -2,6 +2,7 @@ from voiture import Voiture
 
 
 def niveau1():
+    """niveau 1"""
     return [
         Voiture("rouge", 2, "H", 2, 0, "R"),
         Voiture("jaune", 3, "H", 4, 1, "J"),
@@ -15,6 +16,7 @@ def niveau1():
         Voiture("bleue", 2, "V", 2, 2, "L"),
     ]
 def niveau2():
+    """niveau 2"""
     return [
         Voiture("rouge", 2, "H", 2, 2, "R"),
         Voiture("jaune", 3, "H", 1, 3, "J"),
@@ -30,6 +32,7 @@ def niveau2():
 
 
 def niveau3():
+    """niveau 3"""
     return [
         Voiture("rouge", 2, "H", 2, 1, "R"),
         Voiture("jaune", 3, "V", 0, 3, "J"),
