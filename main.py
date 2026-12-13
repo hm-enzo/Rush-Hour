@@ -5,11 +5,13 @@ from Niveaux import niveau3
 
 nb_mouvement = 0
 
+"""DIRECTIONS permet de définir l'orientation d'une voiture et les mouvements qu'elle peut donc réaliser"""
 DIRECTIONS = {
     "H": {"gauche": -1, "droite": 1},
     "V": {"haut": -1, "bas": 1},
 }
 
+"""import du niveau choisi"""
 NIVEAUX = {"1": niveau1, "2": niveau2,"3": niveau3}
 
 niveau = ""
