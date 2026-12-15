@@ -1,4 +1,4 @@
-from colorama import Style
+from colorama import Fore, Style
 VIDE = "."
 
 
