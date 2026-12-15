@@ -25,3 +25,5 @@ Prompts demandés :
 
 - fait moi un fichier simple pour utiliser la bibliothèque colorama, avec uniquement le choses dont je pourrais avoir besoin, avec le projet que je t'avais envoyé,
 le rush hour.zip, fait un pdf avec uniquement ce que je pourrais être amené à utiliser
+
+-Comment modifier dans plateau.py, à l'aide du fichier ci-joint (avec un début de colorama mais toujours pas affiché), la fonction afficher de sorte à ce qu'il affiche aussi les couleurs des voitures ?
