@@ -62,7 +62,7 @@ voiture_rouge = voitures_par_symbole["R"]
 gagne = False
 
 while not gagne:
-    plateau.afficher()
+    plateau.afficher(couleurs_symboles)
     choix = input("Quelle voiture voulez-vous déplacer ? (R, J, V, N, G, P, B, O, S, L) ").upper()
 
     if choix not in voitures_par_symbole:
