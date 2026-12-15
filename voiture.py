@@ -24,10 +24,10 @@ class Voiture:
         return [(x + i, y) for i in range(self.taille)]
 
     def placer(self, plateau):
-       """placement de la voiture sur le plateau"""
+        """placement de la voiture sur le plateau"""
         for ligne, colonne in self.cases():
             plateau.grille[ligne][colonne] = self.symbole
-
+            
     def effacer(self, plateau):
         """permet d'effacer une voiture sur la plateau"""
         for ligne, colonne in self.cases():
