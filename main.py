@@ -2,6 +2,9 @@ from plateau import Plateau
 from Niveaux import niveau1
 from Niveaux import niveau2
 from Niveaux import niveau3
+from colorama import Fore, Style, just_fix_windows_console
+
+just_fix_windows_console() #Permet de bien afficher les couleurs... (si j'ai bien compris)
 
 nb_mouvement = 0
 
@@ -33,6 +36,27 @@ for v in voitures:
     v.placer(plateau)
     voitures_par_symbole[v.symbole] = v
 
+couleurs = { #donner les couleurs aux voitures
+    "rouge": Fore.RED,
+    "jaune": Fore.YELLOW,
+    "vert clair": Fore.LIGHTGREEN_EX,
+    "noire": Fore.WHITE,
+    "grise": Fore.LIGHTBLACK_EX,
+    "violet": Fore.MAGENTA,
+    "beige": Fore.LIGHTYELLOW_EX,
+    "orange": Fore.LIGHTRED_EX,
+    "rose": Fore.LIGHTMAGENTA_EX,
+    "bleue": Fore.BLUE,
+    "bleue clair": Fore.LIGHTCYAN_EX,
+    "bleue foncée": Fore.BLUE,
+    "turquoise": Fore.CYAN
+}
+
+couleurs_symboles = {}
+
+for v in voitures:
+    couleurs_symboles[v.symbole] = couleurs[v.couleur]
+
 voiture_rouge = voitures_par_symbole["R"]
 
 gagne = False
@@ -62,6 +86,6 @@ while not gagne:
     if voiture_rouge.coordonnees_y == 4:
         gagne = True
 
-plateau.afficher()
+plateau.afficher(couleurs_symboles)
 nb_mouvement = sum(v.mouvement for v in voitures)
 print("Vous avez gagné en", nb_mouvement, "mouvements")
