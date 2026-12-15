@@ -29,4 +29,4 @@ class Plateau:
             print(ligne)
 
             if i < 5:
-                print("—" * 11)
+                print("—" * 15)
