@@ -25,8 +25,10 @@ class Plateau:
 
                 if j < 5:
                     ligne += "︱"
-
-            print(ligne)
+            if i==2:
+                print(ligne + FORE.RED + "  Sortie ->" + Style.RESET_ALL)
+            else:
+                print(ligne)
 
             if i < 5:
                 print("—" * 15)
