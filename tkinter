@@ -1,21 +1,21 @@
 import tkinter
 
-jeu= tkinter.Tk()
-jeu.title("Rush Hour")
+jeu= tkinter.Tk() #création de la fenêtre
+jeu.title("Rush Hour")#renommer la fenêtre
 jeu.geometry("500x500")
 score= tkinter.Label(
     jeu,
     text="Score : ",
     font=("Times New Roman",14,"bold"),
     fg="red"
-)
-score.grid(row=2,column=1,sticky="nsew",padx=5,pady=5)
-plateau=tkinter.Canvas(jeu,width=240,height=240,bg="black")
-plateau.grid(row=4,column=4) 
-for i in range(0,6):
+) #création du texte "Score"
+score.grid(row=2,column=1,sticky="nsew",padx=5,pady=5)#implémentation du score
+plateau=tkinter.Canvas(jeu,width=240,height=240,bg="black")#création d'une zone de dessin
+plateau.grid(row=4,column=4) #Implémentation de la zone de dessin
+for i in range(0,6): #module qui dessine le plateau
     position = i * 40
-    plateau.create_line(position,0,position,240,fill="white",width=3)
+    plateau.create_line(position,0,position,240,fill="white",width=3)#dessine une ligne
     plateau.create_line(0,position,240,position,fill="white",width=3)
 
 
-jeu.mainloop()
+jeu.mainloop() #affiche la fenêtre
