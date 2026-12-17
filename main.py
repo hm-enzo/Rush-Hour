@@ -65,8 +65,8 @@ while not gagne:
     plateau.afficher(couleurs_symboles)
     choix = input("Quelle voiture voulez-vous déplacer ? (R, J, V, N, G, P, B, O, S, L) , 0 pour recommencer").upper()
 
-if choix == "0":
-     voitures = NIVEAUX[niveau]()
+    if choix == "0":
+        voitures = NIVEAUX[niveau]()
         plateau = Plateau()
         voitures_par_symbole = {}
 
@@ -74,12 +74,12 @@ if choix == "0":
         v.placer(plateau)
         voitures_par_symbole[v.symbole] = v
 
-    couleurs_symbole = {}
+    couleurs_symboles = {}
     for v in voitures:
         couleurs_symboles[v.symbole] = couleurs[v.couleur]
-    voiture_rouge = voiture_par_symbole["R"]
+    voiture_rouge = voitures_par_symbole["R"]
     nb_mouvement = 0
-    continue
+    continue #rejoue avec les niveau remis à 0
 
     if choix not in voitures_par_symbole:
         print("Pas possible : voiture inconnue")
